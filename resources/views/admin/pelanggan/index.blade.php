@@ -1,0 +1,8 @@
+@extends('layouts.admin')
+@section('title', 'Data Pelanggan')
+@section('content')
+<div class="mb-6"><form action="{{ route('admin.pelanggan.index') }}" method="GET"><input type="text" name="search" value="{{ request('search') }}" placeholder="Cari pelanggan..." class="px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent w-64"></form></div>
+<div class="bg-white rounded-2xl border border-gray-100 overflow-hidden"><table class="w-full"><thead class="bg-gray-50"><tr><th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Nama</th><th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Email</th><th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Telepon</th><th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Terdaftar</th><th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase">Aksi</th></tr></thead>
+<tbody class="divide-y divide-gray-50">@forelse($pelanggan as $p)<tr class="hover:bg-gray-50"><td class="px-6 py-4 text-sm font-semibold text-gray-900">{{ $p->nama_pelanggan }}</td><td class="px-6 py-4 text-sm text-gray-600">{{ $p->email }}</td><td class="px-6 py-4 text-sm text-gray-600">{{ $p->no_telp ?? '-' }}</td><td class="px-6 py-4 text-sm text-gray-600">{{ $p->created_at->format('d/m/Y') }}</td><td class="px-6 py-4 text-right"><a href="{{ route('admin.pelanggan.show', $p) }}" class="text-sm text-primary-500 font-semibold">Detail →</a></td></tr>@empty<tr><td colspan="5" class="px-6 py-12 text-center text-gray-400">Belum ada data.</td></tr>@endforelse</tbody></table></div>
+<div class="mt-6">{{ $pelanggan->links() }}</div>
+@endsection
